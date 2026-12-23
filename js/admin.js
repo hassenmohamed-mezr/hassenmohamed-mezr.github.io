@@ -20,10 +20,23 @@ const Admin = {
 
   field: (o, [k, label, type = 'text', hint = '']) => `<div class="field"><label for="f-${k}">${label}</label>${hint ? `<small id="h-${k}">${hint}</small>` : ''}${type === 'area' ? `<textarea id="f-${k}" name="${k}" rows="4" ${hint ? `aria-describedby="h-${k}"` : ''}>${esc(o[k])}</textarea>` : `<input id="f-${k}" name="${k}" type="${type}" value="${esc(o[k])}" ${hint ? `aria-describedby="h-${k}"` : ''} ${k === 'name' ? 'required' : ''}>`}</div>`,
 
+  // Makes the photo at most 1,000 pixels wide and drops hidden details such as where it was taken.
+  async shrink(file) {
+    const img = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(1, 1000 / img.width, 1400 / img.height), c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
+    return new Promise((ok, no) => c.toBlob(b => b ? ok(new File([b], 'photo.jpg', { type: 'image/jpeg' })) : no(Error()), 'image/jpeg', .86));
+  },
+
   site(box, data) {
     const F = [['name', 'Name'], ['headline', 'Main sentence on the home page', 'area'], ['intro', 'Short introduction', 'area'], ['about', 'About you', 'area', 'Leave an empty line between paragraphs.'], ['vision', 'What comes next', 'area', 'One per line, written as Title: text'], ['tools', 'What you work with', 'area', 'One per line, written as Group: tools'], ['availability', 'What you are open to'], ['email', 'Email', 'email'], ['linkedin', 'LinkedIn link', 'url'], ['github', 'GitHub link', 'url']];
-    box.innerHTML = `<form class="edit">${F.map(f => Admin.field(data.site, f)).join('')}<button>Save details</button></form>`;
-    box.querySelector('form').onsubmit = async e => { e.preventDefault(); const s = { ...data.site, ...Object.fromEntries(new FormData(e.target)) }; try { await Store.save(data.projects, s); data.site = s; App.brand(); toast('Details saved'); } catch (x) { Admin.fail(x); } };
+    box.innerHTML = `<form class="edit"><div class="field photo"><img id="photo-now" src="${esc(safeUrl(data.site.photo) || PHOTO)}" alt="Your current photo"><div><label for="f-photo">Your photo</label><small id="h-photo">Shown on the About page. JPG, PNG or WebP. Upright photos look best.</small><input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h-photo"><button type="button" class="quiet" id="first-photo">Use the original photo</button></div></div>${F.map(f => Admin.field(data.site, f)).join('')}<button>Save details</button></form>`;
+    let photo = data.site.photo || '', fresh = null; // fresh is a new photo that is not saved yet
+    const shown = box.querySelector('#photo-now'), pick = box.querySelector('#f-photo');
+    pick.onchange = async () => { const file = pick.files[0]; if (!file) return; try { fresh = await Admin.shrink(file); shown.src = URL.createObjectURL(fresh); toast('Press Save details to keep this photo'); } catch { pick.value = ''; toast('This photo could not be opened. Try a JPG or PNG.'); } };
+    box.querySelector('#first-photo').onclick = () => { fresh = null; photo = pick.value = ''; shown.src = PHOTO; toast('Press Save details to keep this photo'); };
+    box.querySelector('form').onsubmit = async e => { e.preventDefault(); const b = e.submitter; if (b) { b.disabled = true; b.textContent = 'Saving'; }
+      try { if (fresh) { photo = await Store.photo(fresh); fresh = null; pick.value = ''; } const s = { ...data.site, ...Object.fromEntries(new FormData(e.target)), photo }; await Store.save(data.projects, s); data.site = s; App.brand(); toast('Details saved'); } catch (x) { Admin.fail(x); }
+      if (b) { b.disabled = false; b.textContent = 'Save details'; } };
   },
 
   projects(box, data) {

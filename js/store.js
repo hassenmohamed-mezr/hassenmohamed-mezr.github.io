@@ -44,6 +44,9 @@ const Store = (() => {
       await api('/storage/v1/object/media/' + path, { method: 'POST', raw: file, headers: { 'Content-Type': file.type } });
       return url + '/storage/v1/object/public/media/' + path;
     },
+    photo(file) { // the preview keeps the photo itself, so it survives a reload
+      return live ? this.upload(file) : new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(Error('This photo could not be read.')); r.readAsDataURL(file); });
+    },
     visit(page) {
       if (token) return; // the admin's own visits are not counted
       let from = ''; try { from = document.referrer ? new URL(document.referrer).hostname : ''; } catch {}

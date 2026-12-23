@@ -55,7 +55,7 @@ revoke execute on function public.save_projects(jsonb, jsonb), public.visit_stat
 grant execute on function public.save_projects(jsonb, jsonb), public.visit_stats(text) to authenticated;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-  values ('media', 'media', true, 52428800, array['video/mp4', 'video/webm']) on conflict (id) do nothing;
+  values ('media', 'media', true, 52428800, array['video/mp4', 'video/webm', 'image/jpeg']) on conflict (id) do nothing;
 create policy "admin uploads videos" on storage.objects for insert to authenticated with check (bucket_id = 'media' and public.is_admin());
 
 -- After creating your user: insert into public.admins select id from auth.users where email = 'YOUR EMAIL';

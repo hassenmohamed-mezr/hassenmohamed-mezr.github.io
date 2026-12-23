@@ -1,8 +1,9 @@
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const safeUrl = u => /^(https?:\/\/|media\/|blob:)/.test(u || '') ? u : '';
+const safeUrl = u => /^(https?:\/\/|media\/|blob:|data:image\/jpeg;base64,)/.test(u || '') ? u : '';
 const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
 const pair = l => { const i = l.indexOf(':'); return i < 0 ? [l, ''] : [l.slice(0, i), l.slice(i + 1).trim()]; };
 const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+const PHOTO = 'media/hassen-mohamed.jpg';
 const film = (p, attrs) => safeUrl(p.video) ? `<video src="${esc(safeUrl(p.video))}" ${safeUrl(p.poster) ? `poster="${esc(p.poster)}"` : ''} playsinline ${attrs}></video>` : '';
 
 const Pages = {
@@ -39,7 +40,7 @@ const Pages = {
     } },
 
   about: { move: 2, title: 'About', html: ({ site }) => `
-    <div class="me"><div><h1>About</h1>${String(site.about).split(/\n\s*\n/).map(p => `<p class="text">${esc(p)}</p>`).join('')}</div><img src="media/hassen-mohamed.jpg" width="720" height="831" alt="Portrait of Hassen Mohamed"></div>
+    <div class="me"><div><h1>About</h1>${String(site.about).split(/\n\s*\n/).map(p => `<p class="text">${esc(p)}</p>`).join('')}</div><img src="${esc(safeUrl(site.photo) || PHOTO)}" alt="Portrait of ${esc(site.name)}"></div>
     <h2>What each project added</h2><p>Choose a project to see what was new and what I learned.</p>
     <div class="journey"><div class="grid" role="group" aria-label="Projects by date"></div><div class="panel" aria-live="polite"></div></div>
     <p class="key"><span><i class="new"></i>First time</span><span><i class="old"></i>Used again</span></p>
