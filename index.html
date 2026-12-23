@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hassen Mohamed, AI engineer</title>
+<meta name="claude:search" content="Portfolio website of Hassen Mohamed, an AI engineer, with separate Home, Projects, About and Contact pages. Quiet colours drift with a soft arrangement of Beethoven's Ninth, and a musical staff at the top can be played with the pointer. Projects have short demo videos. An owner's area shows visits and edits the content.">
+<meta name="description" content="Hassen Mohamed is an AI engineer who builds language, retrieval and agent systems in Arabic and English.">
+<meta property="og:title" content="Hassen Mohamed, AI engineer">
+<meta property="og:description" content="Language, retrieval and agent systems in Arabic and English.">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#home" id="skip">Skip to content</a>
+<header>
+  <a class="brand" href="#home">Hassen Mohamed</a>
+  <nav aria-label="Pages"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#admin" id="admin-link" hidden>Admin</a></nav>
+  <button id="sound" type="button" aria-pressed="false">Play music</button>
+</header>
+<div id="stage"><canvas id="staff" aria-hidden="true"></canvas></div>
+<main id="main" tabindex="-1"></main>
+<footer><p id="movement"></p><p>Visits are counted anonymously.</p></footer>
+
+<dialog id="lock" aria-labelledby="lock-title">
+  <div id="ask"><h2 id="lock-title">Are you the admin?</h2><div class="row"><button type="button" id="yes">Yes</button><button type="button" id="no" class="quiet">No</button></div></div>
+  <form id="login" hidden>
+    <h2>Sign in</h2>
+    <p id="demo-note" class="note"></p>
+    <label for="user">Username or email</label><input id="user" name="username" autocomplete="username" required>
+    <label for="pass">Password</label><input id="pass" name="password" type="password" autocomplete="current-password" required>
+    <p class="error" id="login-error" role="alert"></p>
+    <div class="row"><button>Sign in</button><button type="button" id="cancel" class="quiet">Cancel</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="js/score.js"></script>
+<script src="js/config.js"></script>
+<script src="js/content.js"></script>
+<script src="js/store.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
