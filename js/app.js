@@ -3,7 +3,7 @@ const App = (() => {
   const $ = id => document.getElementById(id), main = $('main'), lock = $('lock');
   // The lock: visiting the pages in this order asks whether the visitor is the admin.
   const COMBINATION = ['home', 'projects', 'contact', 'projects', 'home'];
-  let data, trail = [], now = '';
+  let data, trail = [], now = '', refused = false;
 
   const where = () => { const h = decodeURIComponent(location.hash.slice(1)); if (h === 'admin') return Store.signedIn() ? ['admin'] : ['home']; if (Pages[h] && h !== 'project') return [h]; return data.projects.some(p => p.id === h) ? ['project', h] : ['home']; };
   function draw() {
@@ -17,10 +17,10 @@ const App = (() => {
     const [name, id] = where(), key = id || name; if (key === now) return; now = key; draw(); scrollTo(0, 0); if (!first) main.focus({ preventScroll: true });
     if (name !== 'admin') Store.visit(key);
     const group = id ? 'projects' : name; if (trail.at(-1) !== group) trail = [...trail, group].slice(-COMBINATION.length);
-    if (trail.join() === COMBINATION.join() && !Store.signedIn() && !Store.get('notAdmin', false)) { trail = []; $('ask').hidden = false; $('login').hidden = true; lock.showModal(); }
+    if (trail.join() === COMBINATION.join() && !Store.signedIn() && !refused) { trail = []; $('ask').hidden = false; $('login').hidden = true; lock.showModal(); }
   }
   $('yes').onclick = () => { $('ask').hidden = true; $('login').hidden = false; $('demo-note').textContent = Store.live ? '' : 'Preview sign-in: username admin, password demo.'; $('login-error').textContent = ''; $('user').focus(); };
-  $('no').onclick = () => { Store.put('notAdmin', true); lock.close(); };
+  $('no').onclick = () => { refused = true; lock.close(); };
   $('cancel').onclick = () => lock.close();
   $('login').onsubmit = async e => { e.preventDefault(); const b = e.submitter; if (b) b.disabled = true;
     try { await Store.signIn($('user').value.trim(), $('pass').value); $('login').reset(); lock.close(); location.hash = 'admin'; } catch (x) { $('login-error').textContent = x.message === 'Failed to fetch' ? 'Could not reach the server. Try again.' : x.message; }
