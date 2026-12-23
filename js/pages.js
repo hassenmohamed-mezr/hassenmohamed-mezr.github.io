@@ -3,12 +3,13 @@ const safeUrl = u => /^(https?:\/\/|media\/|blob:|data:image\/jpeg;base64,)/.tes
 const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
 const pair = l => { const i = l.indexOf(':'); return i < 0 ? [l, ''] : [l.slice(0, i), l.slice(i + 1).trim()]; };
 const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+const CV = '<a class="btn" href="media/Hassen_Mohamed_CV.pdf" download>Download CV</a>';
 const PHOTO = 'media/hassen-mohamed.jpg';
 const film = (p, attrs) => safeUrl(p.video) ? `<video src="${esc(safeUrl(p.video))}" ${safeUrl(p.poster) ? `poster="${esc(p.poster)}"` : ''} playsinline ${attrs}></video>` : '';
 
 const Pages = {
   home: { move: 0, title: '', html: ({ site, projects }) => `
-    <section class="home"><h1>${esc(site.name)}</h1><p class="big">${esc(site.headline)}</p><p>${esc(site.intro)}</p></section>
+    <section class="home"><h1>${esc(site.name)}</h1><p class="big">${esc(site.headline)}</p><div><p>${esc(site.intro)}</p>${CV}</div></section>
     <section class="doors">${[['projects', 'Projects', `${projects.length} systems, with short demos`], ['about', 'About', 'What each project taught me, and what comes next'], ['contact', 'Contact', site.availability]].map(([h, t, d]) => `<a href="#${h}"><b>${t}</b><span>${esc(d)}</span></a>`).join('')}</section>` },
 
   projects: { move: 1, title: 'Projects', html: ({ projects }) => `
@@ -58,7 +59,7 @@ const Pages = {
 
   contact: { move: 3, title: 'Contact', html: ({ site }) => `
     <h1>Contact</h1><p class="big">${esc(site.availability)}</p>
-    <div class="mail"><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><button type="button" id="copy">Copy email</button></div>
+    <div class="mail"><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><button type="button" id="copy">Copy email</button>${CV}</div>
     <div class="doors">${[['LinkedIn', site.linkedin, 'Experience and posts'], ['GitHub', site.github, 'Code for every project']].filter(x => safeUrl(x[1])).map(([t, u, d]) => `<a href="${esc(u)}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`,
     ready(el, { site }) { el.querySelector('#copy').onclick = () => navigator.clipboard.writeText(site.email).then(() => toast('Email copied'), () => toast('Copying is blocked here. Select the address instead.')); } },
 };

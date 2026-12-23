@@ -9,6 +9,7 @@ A multi-page portfolio in plain HTML, CSS and JavaScript, with no build step. Gi
 | `js/store.js` | Reads and saves data |
 | `js/stage.js` | The staff, the music and the colours |
 | `js/pages.js`, `js/admin.js`, `js/app.js` | Pages, admin area and navigation |
+| `media/Hassen_Mohamed_CV.pdf` | The CV behind the Download CV button. Replace the file to update it |
 | `supabase/schema.sql` | Tables and access rules |
 
 The database rules protect the data. The publishable key is meant to be public.

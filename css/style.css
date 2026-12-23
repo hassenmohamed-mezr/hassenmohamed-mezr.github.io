@@ -84,7 +84,7 @@ video.main{width:100%;max-width:1000px;border-radius:10px;margin:28px 0 34px;bac
 .key{display:flex;gap:22px;font-size:14px;margin-top:18px}.key span{display:flex;align-items:center;gap:8px}.key i{width:24px;height:14px;border-radius:3px}
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px clamp(24px,4vw,56px)}
 .tools div{display:grid;grid-template-columns:1fr 2.4fr;gap:2px 28px;padding:13px 0;border-top:1px solid var(--field)}.tools dt{font-weight:600}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:34px 0 10px}.mail a{font:500 clamp(24px,4.2vw,50px)/1.2 Bodoni,serif;overflow-wrap:anywhere}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:34px 0 10px}.mail a:not(.btn){font:500 clamp(24px,4.2vw,50px)/1.2 Bodoni,serif;overflow-wrap:anywhere}
 
 dialog{border:0;border-radius:14px;padding:30px;background:var(--bg);color:var(--ink);width:min(390px,calc(100vw - 32px));box-shadow:0 24px 70px rgb(20 30 40/.28)}
 dialog::backdrop{background:rgb(30 40 50/.35)}dialog h2{margin:0 0 20px;font-size:28px}
